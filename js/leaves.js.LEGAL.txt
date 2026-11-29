@@ -2,7 +2,9 @@
  * ASCII effect adapted from https://github.com/isladjan/ascii
  * Upstream commit: bc53507c6d4ccadf23721d1c415d019ad1294c03
  * Copyright (c) 2024 isladjan. MIT License; see THIRD_PARTY_LICENSES.md.
- * Adaptations: retain the rendered scene's colors and composite glyphs on white.
+ * Adaptations: shape-aware glyph selection on edges (after Alex Harri, "ASCII
+ * characters are not pixels") with a brightness ramp inside, the rendered scene's colors composited on white, and a soft
+ * cast shadow.
  */
 
 Bundled license information:

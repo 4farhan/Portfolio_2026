@@ -19,22 +19,24 @@ configuration in `vercel.json`. This generated folder is ignored by Git.
 
 ## Effects
 
-- `js/src/leaf-model.js` builds a folded 3D blade with curled edges and tip,
-  darker reverse, stem, midrib, and side veins.
-- `js/src/leaves.js` lights, rotates, and drifts seasonal copies of that model
-  with a perspective camera, so nearby leaves appear larger. The ASCII pass
-  preserves the bright seasonal colors and directional highlight/shadow range.
-- `js/src/leaf-interaction.js` detects pointer hovers without intercepting page
-  clicks. A leaf freezes, shakes for about 0.8 seconds, then splits into two
-  smaller leaves sharing its exact color materials. They bounce apart and
-  resume falling. Moving away early lets the original leaf continue falling.
-  Minimum size and population limits keep repeated splits bounded.
-- `js/vendor/ascii.js` adapts isladjan's ASCII shader to preserve leaf colors on
-  white, retain lighting contrast, and draw offset ASCII shadows. Attribution
-  and the upstream MIT license are in `THIRD_PARTY_LICENSES.md`.
-Project entries retain their original hover images and external links, without
-opening a detail panel.
+- `js/src/leaf-model.js` builds two folded 3D leaf shapes (a serrated beech-like
+  blade and a lobed oak-like one) with curled edges and tip, a darker reverse,
+  stem, midrib and side veins.
+- `js/src/leaves.js` lights and drops autumn-colored copies of those models with
+  a perspective camera. Each leaf rocks side to side as it falls, carried by a
+  slow shared breeze; nearer leaves are larger and fall a little faster.
+- `js/vendor/ascii.js` turns the render into colored ASCII on white. Each
+  text-shaped cell samples six regions; along edges it picks the glyph whose
+  ink layout best matches (after Alex Harri's "ASCII characters are not
+  pixels"), and inside a leaf it shades with a brightness ramp so lit faces
+  read dense. A soft cast shadow sits under each leaf. Adapted from isladjan's
+  ASCII effect; attribution and the MIT license are in `THIRD_PARTY_LICENSES.md`.
+- The leaf canvas is softened behind the text column so content stays readable,
+  and ignores the pointer so it never blocks clicks.
 
-Leaves and their hover interaction become still when reduced motion is enabled.
+Project cards show their image on hover and link out to Devpost and GitHub.
+The page content rises in on load.
+
+Leaves hold still and the load-in is skipped when reduced motion is enabled.
 Hidden tabs pause the leaf animation. A software renderer projects the same
-model if WebGL cannot be created.
+models if WebGL cannot be created.

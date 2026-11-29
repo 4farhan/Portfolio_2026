@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 520" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-weight="700" text-anchor="middle" dominant-baseline="central">
+  <rect width="1600" height="520" fill="#fbf6ee"/>
+  <!-- A 2048 board mid-game, drawn in the site's autumn palette -->
+  <g transform="translate(60 40)">
+    <rect width="440" height="440" rx="28" fill="#f1e7d7"/>
+    <g font-size="34" fill="#a5743a">
+      <rect x="16" y="16" width="92" height="92" rx="14" fill="#f8f1e6"/>
+      <rect x="124" y="16" width="92" height="92" rx="14" fill="#f5dfb4"/><text x="170" y="62">4</text>
+      <rect x="232" y="16" width="92" height="92" rx="14" fill="#f8f1e6"/>
+      <rect x="340" y="16" width="92" height="92" rx="14" fill="#f8ebcf"/><text x="386" y="62">2</text>
+
+      <rect x="16" y="124" width="92" height="92" rx="14" fill="#f5dfb4"/><text x="62" y="170">8</text>
+      <rect x="124" y="124" width="92" height="92" rx="14" fill="#f8ebcf"/><text x="170" y="170">2</text>
+      <rect x="232" y="124" width="92" height="92" rx="14" fill="#f8f1e6"/>
+      <rect x="340" y="124" width="92" height="92" rx="14" fill="#f8f1e6"/>
+
+      <rect x="16" y="232" width="92" height="92" rx="14" fill="#f0bd73"/><text x="62" y="278" fill="#fff8ec">32</text>
+      <rect x="124" y="232" width="92" height="92" rx="14" fill="#f3cd8f"/><text x="170" y="278" fill="#fff8ec">16</text>
+      <rect x="232" y="232" width="92" height="92" rx="14" fill="#f5dfb4"/><text x="278" y="278">8</text>
+      <rect x="340" y="232" width="92" height="92" rx="14" fill="#f8ebcf"/><text x="386" y="278">4</text>
+
+      <g font-size="30" fill="#fff8ec">
+        <rect x="16" y="340" width="92" height="92" rx="14" fill="#d9583c"/><text x="62" y="386">512</text>
+        <rect x="124" y="340" width="92" height="92" rx="14" fill="#e3743c"/><text x="170" y="386">256</text>
+        <rect x="232" y="340" width="92" height="92" rx="14" fill="#ea8f46"/><text x="278" y="386">128</text>
+        <rect x="340" y="340" width="92" height="92" rx="14" fill="#efa65a"/><text x="386" y="386">64</text>
+      </g>
+    </g>
+  </g>
+  <!-- The agent's action values for this board -->
+  <g transform="translate(580 150)" font-size="26" font-weight="500" fill="#b29a7c" text-anchor="start">
+    <text x="0" y="0" font-size="20" letter-spacing="4">Q(s, a)</text>
+    <text x="0" y="60">←</text><rect x="44" y="47" width="260" height="26" rx="13" fill="#d9583c" opacity="0.85"/>
+    <text x="0" y="120">↓</text><rect x="44" y="107" width="196" height="26" rx="13" fill="#ea8f46" opacity="0.75"/>
+    <text x="0" y="180">→</text><rect x="44" y="167" width="110" height="26" rx="13" fill="#f0bd73" opacity="0.75"/>
+    <text x="0" y="240">↑</text><rect x="44" y="227" width="44" height="26" rx="13" fill="#e8dccb"/>
+  </g>
+</svg>

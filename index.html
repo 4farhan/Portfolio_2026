@@ -4,97 +4,95 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Farhan Naeem</title>
+  <meta name="description" content="Farhan Naeem, computer science student at McMaster University.">
+  <meta name="theme-color" content="#ffffff">
   <link rel="icon" type="image/png" sizes="64x64" href="icon.png?v=ascii-leaf">
   <link rel="icon" type="image/svg+xml" sizes="any" href="icon.svg?v=ascii-leaf">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://cdn.jsdelivr.net/npm/geist@1.3.1/dist/fonts/geist-sans/style.min.css" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
+  <script>
+    // Stagger the load-in; content stays visible if scripts never run.
+    document.documentElement.classList.add('js');
+    document.addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('.reveal').forEach((el, i) => el.style.setProperty('--i', i));
+      requestAnimationFrame(() => document.documentElement.classList.add('loaded'));
+    });
+  </script>
 </head>
 <body>
   <canvas id="leaves-canvas" aria-hidden="true"></canvas>
 
-  <div class="container">
+  <main class="container">
     <!-- Hero -->
-    <section class="hero">
+    <header class="hero reveal">
       <h1>Farhan Naeem</h1>
-      <p class="tagline">CS @ <a href="https://www.mcmaster.ca" target="_blank" rel="noopener" class="tagline-link"><img src="images/mcmaster.png" alt="McMaster University" class="tagline-logo"> McMaster University</a></p>
-    </section>
+      <p class="tagline">CS @ <a href="https://www.mcmaster.ca" target="_blank" rel="noopener" class="tagline-link"><img src="images/mcmaster.png" alt="" class="tagline-logo"> McMaster University</a></p>
+    </header>
 
     <!-- Experience -->
     <section id="experience" class="section">
-      <h2 class="section-title">Experience</h2>
+      <h2 class="section-title reveal">Experience</h2>
 
-      <div class="entry">
+      <article class="entry reveal">
         <div class="entry-header">
-          <div>
-            <span class="entry-role">Software Engineer Intern</span>
-            <span class="entry-separator"> — </span>
+          <div class="entry-heading">
+            <h3 class="entry-role">Software Engineer Intern</h3>
             <span class="entry-company">PLASP</span>
           </div>
           <span class="entry-date">June – Sept. 2025</span>
         </div>
         <p class="entry-description">Built Python scripts that automated student-record audits, reclaimed 20 hours of manual review per week, and reduced SIS data errors by 15%.</p>
-      </div>
+      </article>
     </section>
 
     <!-- Projects -->
     <section id="projects" class="section">
-      <h2 class="section-title">Projects</h2>
+      <h2 class="section-title reveal">Projects</h2>
 
-      <div class="entry project-entry" data-bg="images/Plutos.png"
-        data-title="Ploutos"
-        data-date="2026"
-        data-desc="An interactive financial modeling platform for business users. It ranked 15+ candidate expansion sites using live foot traffic, competitor density, and economic data, then delivered financial risk scores and recommendations in under 10 seconds."
-        data-tech="Next.js · FastAPI · Gemini · Backboard · Mapbox GL JS"
-        data-devpost="https://devpost.com/software/ploutos-r5gdhu"
-        data-github="https://github.com/4farhan/Ploutos"
-        data-images="images/Plutos.png">
+      <article class="entry project-entry reveal" data-bg="images/rl2048.svg">
+        <div class="project-bg project-bg--graphic" style="background-position: left center;"></div>
+        <div class="entry-content">
+          <div class="entry-header">
+            <div class="entry-heading">
+              <h3 class="entry-role">RL 2048</h3>
+            </div>
+            <span class="entry-date">2026</span>
+          </div>
+          <p class="entry-description">Reinforcement learning agents that learn to play 2048, built on a custom Gymnasium environment. Random and greedy baselines are benchmarked over 200 seeded games: greedy averages 3,085 points and reaches the 512 tile 14.5% of the time. Next up is a hand-written DQN that has to beat it.</p>
+          <ul class="entry-tech" aria-label="Built with"><li>Python</li><li>PyTorch</li><li>Gymnasium</li><li>Stable-Baselines3</li></ul>
+        </div>
+      </article>
+      <article class="entry project-entry reveal" data-bg="images/Plutos.png">
         <div class="project-bg"></div>
         <div class="entry-content">
           <div class="entry-header">
-            <div>
-              <span class="entry-role">Ploutos</span>
-              <span class="project-links">
-                <a href="https://devpost.com/software/ploutos-r5gdhu" target="_blank" class="project-link">Devpost <svg width="9" height="9" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 9L9 1M9 1H3M9 1V7"/></svg></a>
-                <a href="https://github.com/4farhan/Ploutos" target="_blank" class="project-link">GitHub <svg width="9" height="9" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 9L9 1M9 1H3M9 1V7"/></svg></a>
-              </span>
+            <div class="entry-heading">
+              <h3 class="entry-role">Ploutos</h3>
+              <span class="project-links"><a href="https://devpost.com/software/ploutos-r5gdhu" target="_blank" rel="noopener" class="project-link">Devpost <svg width="9" height="9" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 9L9 1M9 1H3M9 1V7"/></svg></a><a href="https://github.com/4farhan/Ploutos" target="_blank" rel="noopener" class="project-link">GitHub <svg width="9" height="9" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 9L9 1M9 1H3M9 1V7"/></svg></a></span>
             </div>
             <span class="entry-date">2026</span>
           </div>
           <p class="entry-description">Interactive financial modeling platform that ranked 15+ expansion sites and delivered AI-powered risk scores and recommendations in under 10 seconds.</p>
-          <div class="entry-tech">Next.js · FastAPI · Gemini · Backboard · Mapbox GL JS</div>
+          <ul class="entry-tech" aria-label="Built with"><li>Next.js</li><li>FastAPI</li><li>Gemini</li><li>Backboard</li><li>Mapbox GL JS</li></ul>
         </div>
-      </div>
-
-      <div class="entry project-entry" data-bg="images/sweepify.png"
-        data-title="Sweepify"
-        data-date="2025"
-        data-desc="A full-stack community cleanup platform that logged 85+ verified cleanups across Toronto by 40 members through GPS-tagged photo submissions, then visualized crowdsourced litter hotspots on a real-time map."
-        data-tech="Next.js · Flask · Firebase · Google Maps API"
-        data-devpost="https://devpost.com/software/sweepify"
-        data-github="https://github.com/4farhan/sweepify"
-        data-images="images/sweepify.png">
+      </article>
+      <article class="entry project-entry reveal" data-bg="images/sweepify.png">
         <div class="project-bg" style="background-position: center 45%;"></div>
         <div class="entry-content">
           <div class="entry-header">
-            <div>
-              <span class="entry-role">Sweepify</span>
-              <span class="project-links">
-                <a href="https://devpost.com/software/sweepify" target="_blank" class="project-link">Devpost <svg width="9" height="9" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 9L9 1M9 1H3M9 1V7"/></svg></a>
-                <a href="https://github.com/4farhan/sweepify" target="_blank" class="project-link">GitHub <svg width="9" height="9" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 9L9 1M9 1H3M9 1V7"/></svg></a>
-              </span>
+            <div class="entry-heading">
+              <h3 class="entry-role">Sweepify</h3>
+              <span class="project-links"><a href="https://devpost.com/software/sweepify" target="_blank" rel="noopener" class="project-link">Devpost <svg width="9" height="9" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 9L9 1M9 1H3M9 1V7"/></svg></a><a href="https://github.com/4farhan/sweepify" target="_blank" rel="noopener" class="project-link">GitHub <svg width="9" height="9" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 9L9 1M9 1H3M9 1V7"/></svg></a></span>
             </div>
             <span class="entry-date">2025</span>
           </div>
           <p class="entry-description">Full-stack platform that logged 85+ verified Toronto cleanups by 40 members and mapped crowdsourced litter hotspots in real time.</p>
-          <div class="entry-tech">Next.js · Flask · Firebase · Google Maps API</div>
+          <ul class="entry-tech" aria-label="Built with"><li>Next.js</li><li>Flask</li><li>Firebase</li><li>Google Maps API</li></ul>
         </div>
-      </div>
+      </article>
     </section>
 
     <!-- Signature -->
-    <section class="signature-section">
+    <section class="signature-section reveal" aria-label="Signature">
       <div class="signature-wrapper">
         <div class="signature-canvas-wrap" id="sig-wrap"></div>
         <button class="replay-btn" id="replay-sig" aria-label="Replay signature">
@@ -107,7 +105,7 @@
     </section>
 
     <!-- Footer -->
-    <footer>
+    <footer class="reveal">
       <div class="social-links">
         <a href="https://github.com/4farhan" target="_blank" rel="noopener" class="social-link" aria-label="GitHub">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
@@ -120,8 +118,9 @@
           </svg>
         </a>
       </div>
+      <p class="footer-note">© 2026 Farhan Naeem</p>
     </footer>
-  </div>
+  </main>
 
   <script src="js/leaves.js"></script>
   <script src="js/effects.js"></script>
