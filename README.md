@@ -20,7 +20,7 @@ configuration in `vercel.json`. This generated folder is ignored by Git.
 ## Effects
 
 - `js/src/leaf-model.js` builds two folded 3D leaf shapes (a serrated beech-like
-  blade and a lobed oak-like one) with curled edges and tip, a darker reverse,
+  blade and a heart-shaped linden-like one) with a gentle fold, a darker reverse,
   stem, midrib and side veins.
 - `js/src/leaves.js` lights and drops autumn-colored copies of those models with
   a perspective camera. Each leaf rocks side to side as it falls, carried by a

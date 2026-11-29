@@ -39,8 +39,10 @@ const fragment = (count) => `
   const float RADIUS = ${RADIUS};
   // Raises each cell's shape vector to sharpen edges (global contrast).
   const float CONTRAST = 2.2;
-  // Interior cells use the brightness ramp stored at atlas slots 1-10.
-  const float RAMP = 10.0;
+  // Interior cells shade with the ramp at atlas slots 3-10 ("-" to "@"); the
+  // faintest glyphs are skipped so shaded faces keep the leaf's silhouette.
+  const float RAMP_START = 3.0;
+  const float RAMP = 8.0;
 
   // Ink is how much glyph a sample wants: zero off the leaf, more on lit faces.
   vec4 tap(vec2 uv) {
@@ -105,8 +107,8 @@ const fragment = (count) => `
     float glyph = 0.0;
     if (lowInk > peakInk * 0.8) {
       // Evenly covered interior: shade by brightness, so lit faces read dense.
-      float level = clamp((meanInk - 0.4) / 0.6, 0.0, 0.999);
-      glyph = 1.0 + floor(pow(level, 0.9) * RAMP);
+      float level = clamp((meanInk - 0.42) / 0.58, 0.0, 0.999);
+      glyph = RAMP_START + floor(level * RAMP);
     } else {
       // Edge: pick the glyph whose ink layout best matches the cell.
       for (int i = 0; i < 6; i++) v[i] = pow(v[i] / peakInk, CONTRAST) * peakInk;

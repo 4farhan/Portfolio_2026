@@ -1,4 +1,4 @@
-import { AmbientLight, Color, DirectionalLight, PerspectiveCamera, Scene, Vector3, WebGLRenderer } from 'three';
+import { AmbientLight, Color, DirectionalLight, HemisphereLight, PerspectiveCamera, Scene, Vector3, WebGLRenderer } from 'three';
 import { EffectComposer, EffectPass, RenderPass } from 'postprocessing';
 import { ASCII } from '../vendor/ascii.js';
 import { createLeafGeometry, createLeafModel, leafShapes } from './leaf-model.js';
@@ -10,11 +10,13 @@ const palette = ['#d63a1f', '#f06a1a', '#f5a00f', '#efc11a', '#b8401a', '#7fae2a
 const scene = new Scene();
 const camera = new PerspectiveCamera(38, 1, 10, 5000);
 scene.background = new Color('#000000');
-scene.add(new AmbientLight('#ffffff', 0.3));
-const sunlight = new DirectionalLight('#fff6e4', 3.6);
+scene.add(new AmbientLight('#ffffff', 0.35));
+// Sky/ground fill keeps faces turned from the sun legible.
+scene.add(new HemisphereLight('#fff4e0', '#e8d2b8', 1.1));
+const sunlight = new DirectionalLight('#fff6e4', 2.8);
 sunlight.position.set(-450, 260, 400);
 scene.add(sunlight);
-const backlight = new DirectionalLight('#ffe7c9', 1.1);
+const backlight = new DirectionalLight('#ffe7c9', 1.4);
 backlight.position.set(260, -80, -400);
 scene.add(backlight);
 

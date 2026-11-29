@@ -8,12 +8,8 @@ import { BufferGeometry, CatmullRomCurve3, Float32BufferAttribute, Group, Mesh, 
 const outlines = {
   // Beech-like: widest just below the middle, with a fine serrated edge.
   ovate: (t) => Math.pow(Math.sin(Math.PI * Math.pow(t, 0.82)), 0.8) * 0.74 * (1 + 0.03 * Math.sin(t * Math.PI * 22)),
-  // Oak-like: rounded lobes that swell out of a narrower blade.
-  lobed: (t) => {
-    const blade = Math.pow(Math.sin(Math.PI * Math.pow(t, 0.9)), 0.9);
-    const lobes = 0.7 + 0.3 * Math.pow(Math.abs(Math.sin(t * Math.PI * 3.5)), 0.6);
-    return blade * lobes * 0.86;
-  }
+  // Linden-like: a broad, heart-shaped base drawing to a sharp tip.
+  cordate: (t) => Math.pow(Math.sin(Math.PI * Math.pow(t, 0.62)), 0.75) * 0.82 * (1 + 0.025 * Math.sin(t * Math.PI * 20))
 };
 
 export const leafShapes = Object.keys(outlines);
@@ -25,11 +21,12 @@ export function leafSurface(shape, t, side) {
     side * halfWidth,
     -1 + t * 2.25,
     // A raised central fold, dropped edges, a curled tip and soft ripples give
-    // the ASCII pass a range of surface normals instead of a flat blade.
-    0.34 * profile * (1 - Math.pow(Math.abs(side), 0.65))
-      - 0.25 * side * side * profile
-      + 0.42 * Math.pow(t, 3)
-      + 0.05 * Math.sin(t * Math.PI * 6 + side) * Math.abs(side) * profile
+    // the ASCII pass some surface variation instead of a flat blade.
+    // Kept gentle so both halves catch light and the tip stays visible.
+    0.16 * profile * (1 - Math.pow(Math.abs(side), 0.65))
+      - 0.12 * side * side * profile
+      + 0.18 * Math.pow(t, 3)
+      + 0.03 * Math.sin(t * Math.PI * 6 + side) * Math.abs(side) * profile
   );
 }
 
