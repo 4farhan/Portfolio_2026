@@ -91,12 +91,6 @@ nav {
   color: #000000;
 }
 
-.resume-link {
-  display: flex;
-  align-items: center;
-  gap: 0.3rem;
-}
-
 /* Hero */
 .hero {
   margin-top: 1rem;
